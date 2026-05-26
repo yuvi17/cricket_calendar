@@ -12,6 +12,11 @@ export const TEAM_PAIRS = [
   {
     ids: [1698808, 10423812],
     label: 'Sculptor XI + Sculptors',
+    // Known slugs keyed by team ID — avoids an extra HTTP round-trip to resolve them
+    slugs: {
+      1698808: 'sculptor-xi',
+      10423812: 'sculptors',
+    },
   },
 ];
 
@@ -26,6 +31,20 @@ export function getPairedTeamIds(teamId) {
   const id = Number(teamId);
   const pair = TEAM_PAIRS.find((p) => p.ids.includes(id));
   return pair ? pair.ids : [id];
+}
+
+/**
+ * Return the known URL slug for a team ID, or null if not configured.
+ *
+ * @param {string|number} teamId
+ * @returns {string|null}
+ */
+export function getKnownSlug(teamId) {
+  const id = Number(teamId);
+  for (const pair of TEAM_PAIRS) {
+    if (pair.slugs && pair.slugs[id]) return pair.slugs[id];
+  }
+  return null;
 }
 
 /**

@@ -9,6 +9,8 @@
  * via the Vercel serverless proxy (api/cricheroes.js).
  */
 
+import { getKnownSlug } from '../config/teamPairs';
+
 const API_BASE = '/api/cricheroes';
 
 /**
@@ -117,7 +119,9 @@ export async function resolveTeamSlug(teamId) {
 export async function fetchMatchesForTeams(teamIds) {
   const results = await Promise.all(
     teamIds.map(async (id) => {
-      const slug = await resolveTeamSlug(id);
+      // Use known slug from config if available — avoids an extra HTTP round-trip
+      // and prevents 403s when Cloudflare blocks slug-resolution requests.
+      const slug = getKnownSlug(id) ?? (await resolveTeamSlug(id));
       return { id, ...(await fetchMatches(id, slug)) };
     }),
   );
