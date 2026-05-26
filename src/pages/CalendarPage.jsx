@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import WeekRow from '../components/WeekRow';
 import { buildCalendarWeeks } from '../utils/dateUtils';
@@ -44,16 +44,12 @@ export default function CalendarPage() {
   const [matches, setMatches] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [nextPageUrl, setNextPageUrl] = useState(null);
 
   useEffect(() => {
     setMatches([]);
     setTeamInfo(null);
     setError(null);
     setLoading(true);
-    setNextPageUrl(null);
-
     if (isPaired) {
       // Fetch all paired teams and merge their matches
       fetchMatchesForTeams(pairedIds)
@@ -83,37 +79,14 @@ export default function CalendarPage() {
   useEffect(() => {
     if (isPaired || !teamSlug) return;
     setLoading(true);
-    fetchMatches(teamId, teamSlug, 1)
-      .then(({ matches: m, nextPage, teamInfo: ti }) => {
+    fetchMatches(teamId, teamSlug)
+      .then(({ matches: m, teamInfo: ti }) => {
         setMatches(m);
-        setNextPageUrl(nextPage || null);
         if (ti) setTeamInfo(ti);
       })
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
   }, [teamId, teamSlug]);
-
-  const loadMore = useCallback(() => {
-    if (!nextPageUrl || loadingMore || !teamSlug) return;
-    setLoadingMore(true);
-    // next_page_url from CricHeroes is a full URL like https://cricheroes.com/_next/data/.../matches.json?...&page=2
-    // We need to rewrite it to go through our proxy
-    const proxied = nextPageUrl.replace('https://cricheroes.com', '/api/cricheroes');
-    fetch(proxied)
-      .then((r) => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.json();
-      })
-      .then((json) => {
-        const matchesNode = json?.pageProps?.matches ?? {};
-        const newMatches = matchesNode?.data ?? [];
-        const nextPage = matchesNode?.next_page_url ?? null;
-        setMatches((prev) => [...prev, ...newMatches]);
-        setNextPageUrl(nextPage || null);
-      })
-      .catch((e) => setError(e.message))
-      .finally(() => setLoadingMore(false));
-  }, [nextPageUrl, loadingMore, teamSlug]);
 
   const calendarWeeks = buildCalendarWeeks(matches);
   const monthGroups = groupByMonth(calendarWeeks);
@@ -180,17 +153,6 @@ export default function CalendarPage() {
           </section>
         ))}
 
-        {nextPageUrl && !loading && (
-          <div className={styles.center}>
-            <button
-              className={styles.loadMoreBtn}
-              onClick={loadMore}
-              disabled={loadingMore}
-            >
-              {loadingMore ? 'Loading…' : 'Load more matches'}
-            </button>
-          </div>
-        )}
       </main>
     </div>
   );
