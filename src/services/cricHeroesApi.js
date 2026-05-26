@@ -29,15 +29,15 @@ async function getBuildId() {
   if (cachedBuildId && Date.now() - buildIdCachedAt < BUILD_ID_TTL_MS) return cachedBuildId;
 
   // Fetch the team page HTML — it contains the buildId in __NEXT_DATA__
-  // The Vite proxy injects all required Cloudflare headers automatically.
-  // We use the stable team slug URL (no buildId needed for this HTML fetch).
+  // We request the plain HTML page (no .json suffix, no x-nextjs-data header)
+  // so CricHeroes returns the full Next.js HTML with the embedded __NEXT_DATA__ script.
   const res = await fetch(
-    `${API_BASE}/team-profile/1698808/sculptor-xi/matches.json?teamId=1698808&tabName=matches`,
-    { headers: { accept: '*/*', 'x-nextjs-data': '1' }, cache: 'no-store' },
+    `${API_BASE}/team-profile/1698808/sculptor-xi/matches`,
+    { cache: 'no-store' },
   );
   if (!res.ok) throw new Error(`Failed to discover buildId: ${res.status}`);
 
-  // This returns HTML (the Next.js page) which embeds __NEXT_DATA__ with buildId
+  // Parse the __NEXT_DATA__ JSON embedded in the HTML <script> tag
   const text = await res.text();
 
   const match = text.match(/"buildId"\s*:\s*"([^"]+)"/);
