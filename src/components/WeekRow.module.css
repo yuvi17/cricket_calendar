@@ -1,0 +1,41 @@
+.week {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Weekend: two columns side by side */
+.weekendGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .weekendGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Weekday section */
+.weekdaySection {
+  background: #fffbeb;
+  border: 1px dashed #fbbf24;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.weekdayLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #d97706;
+  margin-bottom: 8px;
+}
+
+.weekdayGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

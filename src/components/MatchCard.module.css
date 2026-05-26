@@ -1,0 +1,215 @@
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.card:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Left border accent by outcome */
+.outcome_won  { border-left: 4px solid #22c55e; }
+.outcome_lost { border-left: 4px solid #ef4444; }
+.outcome_draw { border-left: 4px solid #f59e0b; }
+.outcome_live { border-left: 4px solid #3b82f6; }
+
+/* Intra-squad card — orange/amber flame theme */
+.intraSquadCard {
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  border-color: #fed7aa;
+  border-left: 4px solid #ea580c;
+}
+
+.intraSquadCard:hover {
+  box-shadow: 0 4px 16px rgba(234, 88, 12, 0.15);
+}
+
+/* Tournament card — purple/indigo theme */
+.tournamentCard {
+  background: linear-gradient(135deg, #faf5ff 0%, #f5f3ff 100%);
+  border-color: #d8b4fe;
+  border-left: 4px solid #7c3aed;
+}
+
+.tournamentCard.outcome_won  { border-left: 4px solid #7c3aed; }
+.tournamentCard.outcome_lost { border-left: 4px solid #7c3aed; }
+.tournamentCard.outcome_draw { border-left: 4px solid #7c3aed; }
+
+.tournamentCard:hover {
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.15);
+}
+
+/* Badge row */
+.badgeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.badge_live,
+.badge_upcoming,
+.badge_won,
+.badge_lost,
+.badge_draw,
+.badge_tournament,
+.badge_intrasquad,
+.badge_morning,
+.badge_afternoon {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.badge_live       { background: #dbeafe; color: #1d4ed8; animation: pulse 1.5s infinite; }
+.badge_upcoming   { background: #f1f5f9; color: #64748b; }
+.badge_won        { background: #dcfce7; color: #15803d; }
+.badge_lost       { background: #fee2e2; color: #b91c1c; }
+.badge_draw       { background: #fef9c3; color: #92400e; }
+.badge_tournament  { background: #ede9fe; color: #6d28d9; border: 1px solid #c4b5fd; }
+.badge_intrasquad  { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+.badge_morning     { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+.badge_afternoon   { background: #fff7ed; color: #9a3412; border: 1px solid #fdba74; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+.time {
+  margin-left: auto;
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* Teams row */
+.teamsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.teamRight {
+  align-items: center;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #f1f5f9;
+  flex-shrink: 0;
+  border: 1px solid #e2e8f0;
+}
+
+.teamName {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.score {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.vs {
+  font-size: 12px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+/* Result text */
+.result {
+  font-size: 12px;
+  color: #475569;
+  margin: 4px 0 8px;
+  text-align: center;
+  font-style: italic;
+}
+
+/* Meta tags */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.metaTag {
+  font-size: 11px;
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 2px 8px;
+  text-decoration: none;
+}
+
+.metaTagLink {
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.metaTagLink:hover {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-color: #bae6fd;
+}
+
+.metaTagTournament {
+  background: #ede9fe;
+  border-color: #c4b5fd;
+  color: #6d28d9;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+  text-decoration: none;
+}
+
+.metaTagTournament:hover {
+  background: #ddd6fe;
+  color: #5b21b6;
+  border-color: #a78bfa;
+}

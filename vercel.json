@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/cricheroes/(.*)",
+      "destination": "/api/cricheroes"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
